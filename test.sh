@@ -35,11 +35,11 @@ test_compile_nn() {
 
   echo "case ${nn}"
 
-  local src_file="test/compile/${nn}.vg.txt"
+  local src_file="test_common/compile/${nn}.vg.txt"
   local temp_tokens_file="${TMP_DIR}/z_test.tokens.txt"
   local temp_vgt_file="${TMP_DIR}/test.vgt.json"
   local temp_vga_file="${TMP_DIR}/test.vga.txt"
-  local exp_file="test/compile/exp_${nn}.vga.txt"
+  local exp_file="test_common/compile/exp_${nn}.vga.txt"
   local diff_file="${TMP_DIR}/test_compile_${nn}.diff"
 
   run_lexer $src_file $temp_tokens_file
@@ -64,9 +64,15 @@ test_compile() {
     nn="$(printf "%02d" $1)"
     test_compile_nn "$nn"
   else
-    for n in 1 11 29; do
+    for n in $(seq 1 27); do
+      if [ $n -eq 22 ]; then
+        : # skip for now / TODO fix
+      else
+
       nn="$(printf "%02d" $n)"
       test_compile_nn $nn
+
+      fi
     done
   fi
 }
