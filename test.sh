@@ -84,27 +84,25 @@ test_all() {
 errs=""
 
 container_main() {
+  cmd="$1"; shift
+  case $cmd in
+    compile | c*)
+      test_compile "$@"
+      ;;
+    all | a*)
+      test_all
+      ;;
+    *)
+      echo "invalid command" >&2
+      exit 1
+      ;;
+  esac
 
-cmd="$1"; shift
-case $cmd in
-  compile | c*)
-    test_compile "$@"
-    ;;
-  all | a*)
-    test_all
-    ;;
-  *)
-    echo "invalid command" >&2
+  if [ "$errs" != "" ]; then
+    echo $errs
+    echo "FAILED"
     exit 1
-    ;;
-esac
-
-if [ "$errs" != "" ]; then
-  echo $errs
-  echo "FAILED"
-  exit 1
-fi
-
+  fi
 }
 
 # --------------------------------
