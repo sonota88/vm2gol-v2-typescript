@@ -83,6 +83,8 @@ test_all() {
 
 errs=""
 
+container_main() {
+
 cmd="$1"; shift
 case $cmd in
   compile | c*)
@@ -101,4 +103,19 @@ if [ "$errs" != "" ]; then
   echo $errs
   echo "FAILED"
   exit 1
+fi
+
+}
+
+# --------------------------------
+
+in_container() {
+  env | grep --quiet IN_CONTAINER
+}
+
+if (in_container); then
+  container_main "$@"
+else
+  # Run in container
+  ./docker.sh run bash test.sh "$@"
 fi
