@@ -46,7 +46,7 @@ test_compile_nn() {
   run_parser $temp_tokens_file $temp_vgt_file
   run_codegen $temp_vgt_file $temp_vga_file
 
-  ruby test/diff.rb asm $exp_file $temp_vga_file > $diff_file
+  ruby test_common/diff.rb asm $exp_file $temp_vga_file > $diff_file
 
   local num_lines=$(wc -l ${diff_file} | cut -d " " -f 1)
   if [ $num_lines -ne 0 ]; then
