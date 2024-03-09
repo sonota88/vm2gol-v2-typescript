@@ -10,14 +10,14 @@ run_lexer() {
   local infile="$1"; shift
   local outfile="$1"; shift
 
-  deno run --allow-read lexer.ts $infile > $outfile
+  deno run --allow-read mrcl_lexer.ts $infile > $outfile
 }
 
 run_parser() {
   local infile="$1"; shift
   local outfile="$1"; shift
 
-  deno run --allow-read parser.ts $infile > $outfile
+  deno run --allow-read mrcl_parser.ts $infile > $outfile
 }
 
 run_codegen() {
@@ -25,7 +25,7 @@ run_codegen() {
   local outfile="$1"; shift
 
   NO_COLOR= \
-    deno run --allow-read codegen.ts $infile > $outfile
+    deno run --allow-read mrcl_codegen.ts $infile > $outfile
 }
 
 # --------------------------------
