@@ -283,7 +283,6 @@ function genWhile(
 
   const labelBegin = `while_${labelId}`;
   const labelEnd = `end_while_${labelId}`;
-  const labelTrue = `true_${labelId}`;
 
   puts("");
 
@@ -320,7 +319,6 @@ function genCase(
   let whenIndex = -1;
 
   const labelEnd = `end_case_${labelId}`;
-  const labelWhenHead = `when_${labelId}`;
   const labelEndWhenHead = `end_when_${labelId}`;
 
   whenClauses.forEach((whenClause)=>{
