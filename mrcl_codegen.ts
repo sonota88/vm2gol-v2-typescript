@@ -224,6 +224,23 @@ function genCallSet(
   puts(`  cp reg_a [bp:${disp}]`);
 }
 
+function _genSet(
+  fnArgNames: string[],
+  lvarNames: string[],
+  dest: string,
+  expr: Node
+) {
+  genExpr(fnArgNames, lvarNames, expr);
+  const srcVal = "reg_a";
+
+  if (include(lvarNames, dest)) {
+    const disp = toLvarDisp(lvarNames, dest);
+    puts(`  cp ${srcVal} [bp:${disp}]`);
+  } else {
+    throw notYetImpl("dest", dest);
+  }
+}
+
 function genSet(
   fnArgNames: string[],
   lvarNames: string[],
