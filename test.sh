@@ -2,20 +2,20 @@
 
 set -o nounset
 
-readonly TMP_DIR=z_tmp
+readonly TEMP_DIR=z_tmp
 
 ERRS=""
 
 # --------------------------------
 
-run_lexer() {
+run_lex() {
   local infile="$1"; shift
   local outfile="$1"; shift
 
   deno run --allow-read mrcl_lexer.ts $infile > $outfile
 }
 
-run_parser() {
+run_parse() {
   local infile="$1"; shift
   local outfile="$1"; shift
 
@@ -52,14 +52,14 @@ test_compile_nn() {
   echo "case ${nn}"
 
   local src_file="test_common/compile/${nn}.vg.txt"
-  local temp_tokens_file="${TMP_DIR}/z_test.tokens.txt"
-  local temp_vgt_file="${TMP_DIR}/test.vgt.json"
-  local temp_vga_file="${TMP_DIR}/test.vga.txt"
+  local temp_tokens_file="${TEMP_DIR}/z_test.tokens.txt"
+  local temp_vgt_file="${TEMP_DIR}/test.vgt.json"
+  local temp_vga_file="${TEMP_DIR}/test.vga.txt"
   local exp_file="test_common/compile/exp_${nn}.vga.txt"
-  local diff_file="${TMP_DIR}/test_compile_${nn}.diff"
+  local diff_file="${TEMP_DIR}/test_compile_${nn}.diff"
 
-  run_lexer $src_file $temp_tokens_file
-  run_parser $temp_tokens_file $temp_vgt_file
+  run_lex $src_file $temp_tokens_file
+  run_parse $temp_tokens_file $temp_vgt_file
   run_codegen $temp_vgt_file $temp_vga_file
 
   ruby test_common/diff.rb asm $exp_file $temp_vga_file > $diff_file
