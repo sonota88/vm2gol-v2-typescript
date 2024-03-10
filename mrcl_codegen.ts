@@ -466,11 +466,6 @@ function genTopStmts(
 
     if (stmtHead === "func") {
       genFunc(stmtRest);
-
-    } else if (stmtHead === "_cmt") {
-      const cmt = stmtRest.getAsString(0);
-      genVmComment(cmt);
-
     } else {
       throw notYetImpl("stmtHead", stmtHead);
     }
