@@ -315,14 +315,10 @@ function genCase(
 
     genExpr(fnArgNames, lvarNames, cond);
 
-    puts(`  cp 1 reg_b`);
+    puts(`  cp 0 reg_b`);
 
     puts(`  compare`);
-    puts(`  jump_eq ${labelWhenHead}_${whenIndex}`);
-    puts(`  jump ${labelEndWhenHead}_${whenIndex}`);
-
-    // 真の場合ここにジャンプ
-    puts(`label ${labelWhenHead}_${whenIndex}`);
+    puts(`  jump_eq ${labelEndWhenHead}_${whenIndex}`);
 
     genStmts(fnArgNames, lvarNames, rest);
 
