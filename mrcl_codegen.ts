@@ -434,10 +434,10 @@ function genFunc_getFnArgNames(nodeElem: Node): string[] {
   return fnArgNames;
 }
 
-function genFunc(rest: List) {
-  const fnName = rest.getAsString(0);
-  const fnArgNames = genFunc_getFnArgNames(rest.get(1));
-  const body = rest.getAsNodeList(2);
+function genFuncDef(funcDef: List) {
+  const fnName = funcDef.getAsString(1);
+  const fnArgNames = genFunc_getFnArgNames(funcDef.get(2));
+  const body = funcDef.getAsNodeList(3);
 
   puts(``);
   puts(`label ${fnName}`);
@@ -487,7 +487,7 @@ function genTopStmts(
     const stmtRest = stmt.tl();
 
     if (stmtHead === "func") {
-      genFunc(stmtRest);
+      genFuncDef(stmt);
     } else {
       throw notYetImpl("stmtHead", stmtHead);
     }
