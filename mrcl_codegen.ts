@@ -400,9 +400,9 @@ function genVar(
 ) {
   puts(`  sub_sp 1`);
 
-  if (stmtRest.size() === 2) {
-    const dest = stmtRest.getAsString(0);
-    const expr = stmtRest.get(1);
+  if (stmtRest.size() === 3) {
+    const dest = stmtRest.getAsString(1);
+    const expr = stmtRest.get(2);
     _genSet(fnArgNames, lvarNames, dest, expr);
   }
 }
@@ -451,7 +451,7 @@ function genFunc(rest: List) {
       const lvarName = stmtRest.getAsString(0);
       lvarNames.push(lvarName);
 
-      genVar(fnArgNames, lvarNames, stmtRest);
+      genVar(fnArgNames, lvarNames, stmt);
 
     } else {
       genStmt(fnArgNames, lvarNames, stmt);
