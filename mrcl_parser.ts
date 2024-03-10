@@ -139,7 +139,7 @@ function parseFunc(): List {
 }
 
 
-function parseVarDeclare(): List {
+function _parseVarDeclare(): List {
   const t = peek();
   pos++;
 
@@ -154,7 +154,7 @@ function parseVarDeclare(): List {
   return stmt;
 }
 
-function parseVarInit(): List {
+function _parseVarInit(): List {
   const t = peek();
   pos++;
 
@@ -180,9 +180,9 @@ function parseVar(): List {
   const t = peek(1);
 
   if (t.value === ";") {
-    return parseVarDeclare();
+    return _parseVarDeclare();
   } else if (t.value === "=") {
-    return parseVarInit();
+    return _parseVarInit();
   } else {
     throw new Error();
   }
