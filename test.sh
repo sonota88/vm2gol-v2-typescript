@@ -7,6 +7,7 @@ readonly TEMP_DIR=z_tmp
 
 readonly MAX_ID_JSON=8
 readonly MAX_ID_LEX=3
+readonly MAX_ID_COMPILE=27 # of 27
 
 ERRS=""
 
@@ -168,18 +169,14 @@ test_compile_nn() {
 }
 
 test_compile() {
-  local nn=
+  local ids="$(get_ids $MAX_ID_COMPILE "$@")"
 
-  if [ $# -ge 1 ]; then
-    nn="$(printf "%02d" $1)"
-    test_compile_nn "$nn"
-  else
-    for n in $(seq 1 27); do
-      nn="$(printf "%02d" $n)"
-      test_compile_nn $nn
-    done
-  fi
+  for id in $ids; do
+    test_compile_nn $(printf "%02d" $id)
+  done
 }
+
+# --------------------------------
 
 test_all() {
   echo "==== json ===="
