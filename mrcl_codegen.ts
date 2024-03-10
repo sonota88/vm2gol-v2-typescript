@@ -222,10 +222,10 @@ function genCall(
 function genCallSet(
   fnArgNames: string[],
   lvarNames: string[],
-  stmtRest: List
+  stmt: List
 ) {
-  const lvarName = stmtRest.getAsString(0);
-  const funcall = stmtRest.getAsNodeList(1);
+  const lvarName = stmt.getAsString(1);
+  const funcall = stmt.getAsNodeList(2);
 
   _genFuncall(fnArgNames, lvarNames, funcall);
 
@@ -369,7 +369,7 @@ function genStmt(
   if (stmtHead === "call") {
     genCall(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "call_set") {
-    genCallSet(fnArgNames, lvarNames, stmtRest);
+    genCallSet(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "set") {
     genSet(fnArgNames, lvarNames, stmtRest);
   } else if (stmtHead === "return") {
