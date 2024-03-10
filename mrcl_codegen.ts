@@ -2,7 +2,8 @@ import { FileReader } from "./lib/file_reader.ts"
 
 import {
   invalidType,
-  notYetImpl
+  notYetImpl,
+  MrclJson
 } from "./lib/utils.ts"
 
 import {
@@ -40,47 +41,11 @@ function inspect(xs: List): string {
 
 // --------------------------------
 
-const _parse = (json: string): [List, number] => {
-  let pos = 1;
-  const xs = new List();
-
-  while (pos <= json.length - 1) {
-    const rest = json.slice(pos);
-
-    if (rest[0] == "[") {
-      const [childXs, size] = _parse(rest);
-      xs.push(childXs);
-      pos += size;
-    } else if (rest[0] == "]") {
-      pos++;
-      break;
-    } else if (
-      rest[0] == " " ||
-      rest[0] == "\n" ||
-      rest[0] == ","
-    ) {
-      pos++;
-    } else if (rest.match(/^(-?\d+)/)) {
-      const m1 = RegExp.$1;
-      xs.push(parseInt(m1));
-      pos += m1.length;
-    } else if (rest.match(/^"(.*?)"/)) {
-      const m1 = RegExp.$1;
-      xs.push(m1);
-      pos += m1.length + 2;
-    } else {
-      throw notYetImpl(xs);
-    }
-  }
-  return [xs, pos];
-};
-
 const parse = (json: string): List => {
   const jsonWithoutComment = json.split("\n")
         .filter((line: string) => ! /^ *\/\//.test(line))
         .join("\n");
-  const root = _parse(jsonWithoutComment);
-  return root[0];
+  return MrclJson.parse(jsonWithoutComment);
 };
 
 // --------------------------------

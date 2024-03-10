@@ -1,6 +1,9 @@
 import { FileReader } from "./lib/file_reader.ts"
 
-import { puts_e } from "./lib/utils.ts"
+import {
+  puts_e,
+  MrclJson
+} from "./lib/utils.ts"
 
 import {
   List,
@@ -507,4 +510,4 @@ try {
   throw e;
 }
 
-console.log(JSON.stringify(tree.toPlain(), null, "  "));
+MrclJson.prettyPrint(tree);
