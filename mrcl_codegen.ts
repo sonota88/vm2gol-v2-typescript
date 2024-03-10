@@ -264,9 +264,9 @@ function genSet(
 function genReturn(
   fnArgNames: string[],
   lvarNames: string[],
-  stmtRest: List
+  stmt: List
 ) {
-  const retval = stmtRest.get(0);
+  const retval = stmt.get(1);
   genExpr(fnArgNames, lvarNames, retval);
 }
 
@@ -373,7 +373,7 @@ function genStmt(
   } else if (stmtHead === "set") {
     genSet(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "return") {
-    genReturn(fnArgNames, lvarNames, stmtRest);
+    genReturn(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "while") {
     genWhile(fnArgNames, lvarNames, stmtRest);
   } else if (stmtHead === "case") {
