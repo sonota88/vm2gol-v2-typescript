@@ -197,7 +197,7 @@ function parseExprFactor(): Expr {
     pos++;
     return t.value;
 
-  case "symbol":
+  case "sym":
     consume("(");
     const expr = parseExpr();
     consume(")");

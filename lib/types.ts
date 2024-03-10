@@ -91,7 +91,7 @@ export class List {
 
 // --------------------------------
 
-type TokenType = "kw" | "int" | "symbol" | "ident" | "str";
+type TokenType = "kw" | "int" | "sym" | "ident" | "str";
 export type TokenValue = string;
 
 export class Token {

@@ -47,7 +47,7 @@ function tokenize(src: string) {
 
     } else if (rest.match(/^(==|!=|[\(\)\{\}=;\+\*,])/)) {
       const str = RegExp.$1;
-      tokens.push(new Token("symbol", str));
+      tokens.push(new Token("sym", str));
       pos += str.length;
 
     } else if (rest.match(/^([a-z_][a-z0-9_]*)/)) {
