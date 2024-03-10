@@ -10,27 +10,29 @@ readonly MAX_ID_LEX=3
 
 ERRS=""
 
+RUNNER_CMD="deno run --allow-read"
+
 # --------------------------------
 
 run_test_json() {
   local infile="$1"; shift
 
   # cat $infile | $RUNNER_CMD test/test_json.fs
-  deno run --allow-read test/test_json.ts $infile
+  $RUNNER_CMD test/test_json.ts $infile
 }
 
 run_lex() {
   local infile="$1"; shift
   local outfile="$1"; shift
 
-  deno run --allow-read mrcl_lexer.ts $infile > $outfile
+  $RUNNER_CMD mrcl_lexer.ts $infile > $outfile
 }
 
 run_parse() {
   local infile="$1"; shift
   local outfile="$1"; shift
 
-  deno run --allow-read mrcl_parser.ts $infile > $outfile
+  $RUNNER_CMD mrcl_parser.ts $infile > $outfile
 }
 
 run_codegen() {
@@ -38,7 +40,7 @@ run_codegen() {
   local outfile="$1"; shift
 
   NO_COLOR= \
-    deno run --allow-read mrcl_codegen.ts $infile > $outfile
+    $RUNNER_CMD mrcl_codegen.ts $infile > $outfile
 }
 
 # --------------------------------
