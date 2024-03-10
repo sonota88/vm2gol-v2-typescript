@@ -157,7 +157,7 @@ function _genExpr_binary(
     _genExpr_add();
   } else if (operator === "*") {
     _genExpr_mult();
-  } else if (operator === "eq") {
+  } else if (operator === "==") {
     _genExpr_eq();
   } else if (operator === "neq") {
     _genExpr_neq();

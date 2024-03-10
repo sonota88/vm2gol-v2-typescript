@@ -221,9 +221,6 @@ function parseExpr(): Expr {
   while (isBinOp(peek())) {
     let op;
     switch (peek().value) {
-    case "==":
-      op = "eq";
-      break;
     case "!=":
       op = "neq";
       break;
