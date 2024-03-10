@@ -253,10 +253,10 @@ function _genSet(
 function genSet(
   fnArgNames: string[],
   lvarNames: string[],
-  rest: List
+  stmt: List
 ) {
-  const dest = rest.getAsString(0);
-  const expr = rest.get(1);
+  const dest = stmt.getAsString(1);
+  const expr = stmt.get(2);
 
   _genSet(fnArgNames, lvarNames, dest, expr);
 }
@@ -371,7 +371,7 @@ function genStmt(
   } else if (stmtHead === "call_set") {
     genCallSet(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "set") {
-    genSet(fnArgNames, lvarNames, stmtRest);
+    genSet(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "return") {
     genReturn(fnArgNames, lvarNames, stmtRest);
   } else if (stmtHead === "while") {
