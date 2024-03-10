@@ -482,7 +482,6 @@ function genTopStmts(
     }
 
     const stmtHead = stmt.getAsString(0);
-    const stmtRest = stmt.tl();
 
     if (stmtHead === "func") {
       genFuncDef(stmt);
