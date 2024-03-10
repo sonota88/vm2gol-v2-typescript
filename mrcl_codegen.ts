@@ -456,9 +456,7 @@ function genFuncDef(funcDef: List) {
     const stmtHead = stmt.getAsString(0);
 
     if (stmtHead === "var") {
-      const stmtRest = stmt.tl();
-
-      const lvarName = stmtRest.getAsString(0);
+      const lvarName = stmt.getAsString(1);
       lvarNames.push(lvarName);
 
       genVar(fnArgNames, lvarNames, stmt);
