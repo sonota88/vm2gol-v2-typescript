@@ -219,15 +219,7 @@ function parseExpr(): Expr {
   let expr = parseExprFactor();
 
   while (isBinOp(peek())) {
-    let op;
-    switch (peek().value) {
-    case "!=":
-      op = "neq";
-      break;
-    default:
-      op = peek().value;
-      break;
-    }
+    let op = peek().value;
     pos++;
 
     const rhs = parseExprFactor();

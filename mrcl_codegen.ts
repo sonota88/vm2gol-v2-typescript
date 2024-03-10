@@ -159,7 +159,7 @@ function _genExpr_binary(
     _genExpr_mult();
   } else if (operator === "==") {
     _genExpr_eq();
-  } else if (operator === "neq") {
+  } else if (operator === "!=") {
     _genExpr_neq();
   } else {
     throw notYetImpl(operator);
