@@ -2,11 +2,21 @@
 
 set -o nounset
 
+readonly TEST_COMMON_DIR="test_common"
 readonly TEMP_DIR=z_tmp
+
+readonly MAX_ID_JSON=8
 
 ERRS=""
 
 # --------------------------------
+
+run_test_json() {
+  local infile="$1"; shift
+
+  # cat $infile | $RUNNER_CMD test/test_json.fs
+  deno run --allow-read test/test_json.ts $infile
+}
 
 run_lex() {
   local infile="$1"; shift
@@ -42,6 +52,53 @@ postproc() {
     echo "FAILED: ${ERRS}" | sed -e 's/,/\n  /g'
     exit 1
   fi
+}
+
+get_ids() {
+  local max_id="$1"; shift
+
+  if [ $# -eq 1 ]; then
+    echo "$1"
+  else
+    seq 1 $max_id
+  fi
+}
+
+# --------------------------------
+
+test_json_nn() {
+  local nn="$1"; shift
+
+  echo "case ${nn}"
+
+  local input_file="${TEST_COMMON_DIR}/json/${nn}.json"
+  local temp_json_file="${TEMP_DIR}/test.json"
+  local exp_file="${TEST_COMMON_DIR}/json/${nn}.json"
+
+  run_test_json $input_file > $temp_json_file
+  if [ $? -ne 0 ]; then
+    echo >&2
+    echo "json >>$(cat -A $temp_json_file)<<" >&2
+    ERRS="${ERRS},${nn}_json"
+    return
+  fi
+
+  # ruby ${TEST_COMMON_DIR}/diff.rb json-fmt $exp_file $temp_json_file
+  ruby test/diff.rb json-fmt $exp_file $temp_json_file
+  if [ $? -ne 0 ]; then
+    # meld $exp_file $temp_json_file &
+
+    ERRS="${ERRS},json_${nn}_diff"
+    return
+  fi
+}
+
+test_json() {
+  local ids="$(get_ids $MAX_ID_JSON "$@")"
+
+  for id in $ids; do
+    test_json_nn $(printf "%02d" $id)
+  done
 }
 
 # --------------------------------
@@ -88,8 +145,12 @@ test_compile() {
 }
 
 test_all() {
-  # echo "==== deno test ===="
-  # deno test || ERRS="${ERRS},deno_test"
+  echo "==== json ===="
+  test_json
+  if [ $? -ne 0 ]; then
+    ERRS="${ERRS},all_json"
+    return
+  fi
 
   echo "==== compile ===="
   test_compile
@@ -106,11 +167,15 @@ container_main() {
   fi
 
   case $cmd in
-    compile | c* )  #task: Run compile tests
+    json | j* )      #task: Run json tests
+      test_json "$@"
+      postproc "json"
+
+  ;; compile | c* )  #task: Run compile tests
       test_compile "$@"
       postproc "compile"
 
-  ;; all | a* )     #task: Run all tests
+  ;; all | a* )      #task: Run all tests
       test_all
       postproc "all"
 
