@@ -474,17 +474,19 @@ function genFuncDef(funcDef: List) {
 function genTopStmts(
   fnArgNames: string[],
   lvarNames: string[],
-  rest: List
+  tree: List
 ) {
-  rest.forEach((stmt)=>{
-    if (!(stmt instanceof List)) {
-      throw invalidType(stmt);
+  const topStmts = tree.tl();
+
+  topStmts.forEach((topStmt)=>{
+    if (!(topStmt instanceof List)) {
+      throw invalidType(topStmt);
     }
 
-    const stmtHead = stmt.getAsString(0);
+    const stmtHead = topStmt.getAsString(0);
 
     if (stmtHead === "func") {
-      genFuncDef(stmt);
+      genFuncDef(topStmt);
     } else {
       throw notYetImpl("stmtHead", stmtHead);
     }
@@ -509,14 +511,11 @@ function genBuiltinGetVram() {
   puts("  ret");
 }
 
-function codegen(topStmts: List) {
+function codegen(tree: List) {
   puts("  call main");
   puts("  exit");
 
-  // const head = topStmts.hd();
-  const rest = topStmts.tl();
-
-  genTopStmts([], [], rest);
+  genTopStmts([], [], tree);
 
   puts("#>builtins");
   genBuiltinSetVram();
