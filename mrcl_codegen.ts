@@ -310,8 +310,10 @@ function genWhile(
 function genCase(
   fnArgNames: string[],
   lvarNames: string[],
-  whenClauses: List
+  stmt: List
 ) {
+  const whenClauses = stmt.slice(1);
+
   globalLabelId++;
   const labelId = globalLabelId;
 
@@ -377,7 +379,7 @@ function genStmt(
   } else if (stmtHead === "while") {
     genWhile(fnArgNames, lvarNames, stmtRest);
   } else if (stmtHead === "case") {
-    genCase(fnArgNames, lvarNames, stmtRest);
+    genCase(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "_cmt") {
     const cmt = stmtRest.getAsString(0);
     genVmComment(cmt);
