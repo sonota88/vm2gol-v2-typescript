@@ -6,6 +6,7 @@ readonly TEST_COMMON_DIR="test_common"
 readonly TEMP_DIR=z_tmp
 
 readonly MAX_ID_JSON=8
+readonly MAX_ID_LEX=3
 
 ERRS=""
 
@@ -103,6 +104,40 @@ test_json() {
 
 # --------------------------------
 
+test_lex_nn() {
+  local nn="$1"; shift
+
+  echo "case ${nn}"
+
+  local input_file="${TEST_COMMON_DIR}/lex/${nn}.vg.txt"
+  local temp_tokens_file="${TEMP_DIR}/test.tokens.txt"
+  local exp_file="${TEST_COMMON_DIR}/lex/exp_${nn}.txt"
+
+  run_lex $input_file $temp_tokens_file
+  if [ $? -ne 0 ]; then
+    ERRS="${ERRS},lex_${nn}_lex"
+    return
+  fi
+
+  ruby test_common/diff.rb text $exp_file $temp_tokens_file
+  if [ $? -ne 0 ]; then
+    # meld $exp_file $temp_tokens_file &
+
+    ERRS="${ERRS},lex_${nn}_diff"
+    return
+  fi
+}
+
+test_lex() {
+  local ids="$(get_ids $MAX_ID_LEX "$@")"
+
+  for id in $ids; do
+    test_lex_nn $(printf "%02d" $id)
+  done
+}
+
+# --------------------------------
+
 test_compile_nn() {
   local nn="$1"; shift
 
@@ -170,6 +205,10 @@ container_main() {
     json | j* )      #task: Run json tests
       test_json "$@"
       postproc "json"
+
+  ;; lex | l* )      #task: Run lex tests
+      test_lex "$@"
+      postproc "lex"
 
   ;; compile | c* )  #task: Run compile tests
       test_compile "$@"
