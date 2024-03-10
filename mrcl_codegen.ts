@@ -272,16 +272,13 @@ function genWhile(
   puts(`label ${labelBegin}`);
 
   genExpr(fnArgNames, lvarNames, condExpr);
-  puts(`  cp 1 reg_b`);
+  puts(`  cp 0 reg_b`);
   puts(`  compare`);
 
-  // true の場合ループの本体を実行
-  puts(`  jump_eq ${labelTrue}`);
+  // false の場合ループの本体を実行
+  puts(`  jump_eq ${labelEnd}`);
 
-  // false の場合ループを抜ける
-  puts(`  jump ${labelEnd}`);
-
-  puts(`label ${labelTrue}`);
+  // true の場合
   genStmts(fnArgNames, lvarNames, body);
 
   // ループの先頭に戻る
