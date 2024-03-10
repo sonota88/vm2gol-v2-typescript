@@ -213,19 +213,9 @@ function _genFuncall(
 function genCall(
   fnArgNames: string[],
   lvarNames: string[],
-  stmtRest: List
+  funcall: List
 ) {
-  const fnName = stmtRest.getAsString(0);
-  const fnArgs = stmtRest.slice(1);
-
-  fnArgs.reverse().forEach((fnArg)=>{
-    genExpr(fnArgNames, lvarNames, fnArg);
-    puts(`  push reg_a`);
-  });
-
-  genVmComment(`call  ${fnName}`);
-  puts(`  call ${fnName}`);
-  puts(`  add_sp ${fnArgs.size()}`);
+  _genFuncall(fnArgNames, lvarNames, funcall);
 }
 
 function genCallSet(
@@ -236,7 +226,7 @@ function genCallSet(
   const lvarName = stmtRest.getAsString(0);
   const funcall = stmtRest.getAsNodeList(1);
 
-  genCall(fnArgNames, lvarNames, funcall);
+  _genFuncall(fnArgNames, lvarNames, funcall);
 
   const disp = toLvarDisp(lvarNames, lvarName);
   puts(`  cp reg_a [bp:${disp}]`);
