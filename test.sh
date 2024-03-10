@@ -4,6 +4,8 @@ set -o nounset
 
 readonly TMP_DIR=z_tmp
 
+ERRS=""
+
 # --------------------------------
 
 run_lexer() {
@@ -30,6 +32,20 @@ run_codegen() {
 
 # --------------------------------
 
+postproc() {
+  local stage="$1"; shift
+
+  if [ "$ERRS" = "" ]; then
+    echo "${stage}: ok"
+  else
+    echo "----"
+    echo "FAILED: ${ERRS}" | sed -e 's/,/\n  /g'
+    exit 1
+  fi
+}
+
+# --------------------------------
+
 test_compile_nn() {
   local nn="$1"; shift
 
@@ -50,7 +66,7 @@ test_compile_nn() {
 
   local num_lines=$(wc -l ${diff_file} | cut -d " " -f 1)
   if [ $num_lines -ne 0 ]; then
-    errs="${errs},compile_${nn}_diff"
+    ERRS="${ERRS},compile_${nn}_diff"
     echo "test_compile ${nn} failed. For detail, run: " >&2
     echo "  cat ${diff_file}" >&2
     echo "" >&2
@@ -73,15 +89,13 @@ test_compile() {
 
 test_all() {
   # echo "==== deno test ===="
-  # deno test || errs="${errs},deno_test"
+  # deno test || ERRS="${ERRS},deno_test"
 
   echo "==== compile ===="
   test_compile
 }
 
 # --------------------------------
-
-errs=""
 
 container_main() {
   local cmd=
@@ -94,19 +108,17 @@ container_main() {
   case $cmd in
     compile | c* )  #task: Run compile tests
       test_compile "$@"
+      postproc "compile"
+
   ;; all | a* )     #task: Run all tests
       test_all
+      postproc "all"
+
   ;; * )
       echo "Tasks:"
       grep '#task: ' $0 | grep -v grep
       ;;
   esac
-
-  if [ "$errs" != "" ]; then
-    echo $errs
-    echo "FAILED"
-    exit 1
-  fi
 }
 
 # --------------------------------
