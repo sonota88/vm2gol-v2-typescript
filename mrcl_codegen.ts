@@ -192,6 +192,24 @@ function genExpr(
   }
 }
 
+function _genFuncall(
+  fnArgNames: string[],
+  lvarNames: string[],
+  funcall: List
+) {
+  const fnName = funcall.getAsString(0);
+  const fnArgs = funcall.slice(1);
+
+  fnArgs.reverse().forEach((fnArg)=>{
+    genExpr(fnArgNames, lvarNames, fnArg);
+    puts(`  push reg_a`);
+  });
+
+  genVmComment(`call  ${fnName}`);
+  puts(`  call ${fnName}`);
+  puts(`  add_sp ${fnArgs.size()}`);
+}
+
 function genCall(
   fnArgNames: string[],
   lvarNames: string[],
