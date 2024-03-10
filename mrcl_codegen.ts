@@ -381,7 +381,7 @@ function genStmt(
   } else if (stmtHead === "case") {
     genCase(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "_cmt") {
-    const cmt = stmtRest.getAsString(0);
+    const cmt = stmt.getAsString(1);
     genVmComment(cmt);
   } else if (stmtHead === "_debug") {
     genDebug();
