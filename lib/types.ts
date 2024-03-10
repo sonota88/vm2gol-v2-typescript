@@ -1,6 +1,7 @@
 import {
   invalidType,
-  notYetImpl
+  notYetImpl,
+  MrclJson
 } from "./utils.ts"
 
 export type Node = string | number | List;
@@ -108,12 +109,14 @@ export class Token {
   }
 
   toLine(): string {
-    return `${this._type}:${this.value}`;
+    const lineNo = 1; // TODO
+    return `[${lineNo}, "${this._type}", "${this.value}"]`;
   }
 
   static fromLine(line: string): Token {
-    const parts = line.split(":");
-    const type: TokenType = <TokenType>parts[0];
-    return new Token(type, parts[1]);
+    const parts = MrclJson.parse(line);
+    const type: TokenType = <TokenType>parts.get(1);
+    const value: TokenValue = <TokenType>parts.get(2);
+    return new Token(type, value);
   }
 }
