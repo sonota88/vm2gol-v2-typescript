@@ -246,17 +246,10 @@ function genSet(
   lvarNames: string[],
   rest: List
 ) {
-  let dest = rest.getAsString(0);
+  const dest = rest.getAsString(0);
+  const expr = rest.get(1);
 
-  genExpr(fnArgNames, lvarNames, rest.get(1));
-  const srcVal = "reg_a";
-
-  if (include(lvarNames, dest)) {
-    const disp = toLvarDisp(lvarNames, dest);
-    puts(`  cp ${srcVal} [bp:${disp}]`);
-  } else {
-    throw notYetImpl("dest", dest);
-  }
+  _genSet(fnArgNames, lvarNames, dest, expr);
 }
 
 function genReturn(
@@ -408,7 +401,9 @@ function genVar(
   puts(`  sub_sp 1`);
 
   if (stmtRest.size() === 2) {
-    genSet(fnArgNames, lvarNames, stmtRest);
+    const dest = stmtRest.getAsString(0);
+    const expr = stmtRest.get(1);
+    _genSet(fnArgNames, lvarNames, dest, expr);
   }
 }
 
