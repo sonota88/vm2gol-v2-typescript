@@ -84,17 +84,21 @@ test_all() {
 errs=""
 
 container_main() {
-  cmd="$1"; shift
+  local cmd=
+  if [ $# -ge 1 ]; then
+    cmd="$1"; shift
+  else
+    cmd="show_tasks"
+  fi
+
   case $cmd in
-    compile | c*)
+    compile | c* )  #task: Run compile tests
       test_compile "$@"
-      ;;
-    all | a*)
+  ;; all | a* )     #task: Run all tests
       test_all
-      ;;
-    *)
-      echo "invalid command" >&2
-      exit 1
+  ;; * )
+      echo "Tasks:"
+      grep '#task: ' $0 | grep -v grep
       ;;
   esac
 
