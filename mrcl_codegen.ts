@@ -213,8 +213,9 @@ function _genFuncall(
 function genCall(
   fnArgNames: string[],
   lvarNames: string[],
-  funcall: List
+  stmt: List
 ) {
+  const funcall = stmt.slice(1);
   _genFuncall(fnArgNames, lvarNames, funcall);
 }
 
@@ -366,7 +367,7 @@ function genStmt(
   const stmtRest = stmt.tl();
 
   if (stmtHead === "call") {
-    genCall(fnArgNames, lvarNames, stmtRest);
+    genCall(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "call_set") {
     genCallSet(fnArgNames, lvarNames, stmtRest);
   } else if (stmtHead === "set") {
