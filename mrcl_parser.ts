@@ -185,83 +185,61 @@ function parseVar(): List {
   }
 }
 
-
-function parseExprRight(): List {
+function parseExprFactor(): Expr {
   const t = peek();
 
-  let exprR: Expr;
-  let expr: List = new List();
-
-  switch(t.value) {
-  case "+":
-    consume("+");
-    exprR = parseExpr();
-    expr.push("+");
-    expr.push(exprR);
-    break;
-
-  case "*":
-    consume("*");
-    exprR = parseExpr();
-    expr.push("*");
-    expr.push(exprR);
-    break;
-
-  case "==":
-    consume("==");
-    exprR = parseExpr();
-    expr.push("eq");
-    expr.push(exprR);
-    break;
-
-  case "!=":
-    consume("!=");
-    exprR = parseExpr();
-    expr.push("neq");
-    expr.push(exprR);
-    break;
-
-  default:
-    ;
-  }
-
-  return expr;
-}
-
-function parseExpr(): Expr {
-  const tLeft = peek();
-  let exprL: Expr;
-
-  switch (tLeft._type) {
+  switch (t._type) {
   case "int":
     pos++;
-    exprL = tLeft.getValueAsInt();
-    break;
+    return t.getValueAsInt();
 
   case "ident":
     pos++;
-    exprL = tLeft.value;
-    break;
+    return t.value;
 
   case "symbol":
     consume("(");
-    exprL = parseExpr();
+    const expr = parseExpr();
     consume(")");
-    break;
+    return expr;
 
   default:
     throw new Error();
   }
+}
 
-  const tail = parseExprRight();
-  if (tail.size() === 0) {
-    return exprL;
+function isBinOp(t: Token): Boolean {
+  return ["+", "*", "==", "!="].includes(t.value);
+}
+
+function parseExpr(): Expr {
+  let expr = parseExprFactor();
+
+  while (isBinOp(peek())) {
+    let op;
+    switch (peek().value) {
+    case "==":
+      op = "eq";
+      break;
+    case "!=":
+      op = "neq";
+      break;
+    default:
+      op = peek().value;
+      break;
+    }
+    pos++;
+
+    const rhs = parseExprFactor();
+
+    const nextExpr = new List();
+    nextExpr.push(op);
+    nextExpr.push(expr);
+    nextExpr.push(rhs);
+
+    expr = nextExpr;
   }
 
-  const expr = new List();
-  expr.push(tail.get(0));
-  expr.push(exprL);
-  expr.push(tail.get(1));
   return expr;
 }
 

@@ -65,14 +65,8 @@ test_compile() {
     test_compile_nn "$nn"
   else
     for n in $(seq 1 27); do
-      if [ $n -eq 22 ]; then
-        : # skip for now / TODO fix
-      else
-
       nn="$(printf "%02d" $n)"
       test_compile_nn $nn
-
-      fi
     done
   fi
 }
