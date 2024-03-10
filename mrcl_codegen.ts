@@ -273,10 +273,10 @@ function genReturn(
 function genWhile(
   fnArgNames: string[],
   lvarNames: string[],
-  rest: List
+  stmt: List
 ) {
-  const condExpr = rest.getAsNodeList(0);
-  const body = rest.getAsNodeList(1);
+  const condExpr = stmt.getAsNodeList(1);
+  const body = stmt.getAsNodeList(2);
 
   globalLabelId++;
   const labelId = globalLabelId;
@@ -377,7 +377,7 @@ function genStmt(
   } else if (stmtHead === "return") {
     genReturn(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "while") {
-    genWhile(fnArgNames, lvarNames, stmtRest);
+    genWhile(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "case") {
     genCase(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "_cmt") {
