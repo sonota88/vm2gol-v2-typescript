@@ -366,7 +366,6 @@ function genStmt(
   stmt: List
 ) {
   const stmtHead = stmt.getAsString(0);
-  const stmtRest = stmt.tl();
 
   if (stmtHead === "call") {
     genCall(fnArgNames, lvarNames, stmt);
@@ -386,7 +385,7 @@ function genStmt(
   } else if (stmtHead === "_debug") {
     genDebug();
   } else {
-    throw notYetImpl("stmtHead", stmtHead);
+    throw notYetImpl("stmt", stmt);
   }
 }
 
