@@ -121,7 +121,7 @@ test_lex_nn() {
     return
   fi
 
-  ruby test_common/diff.rb text $exp_file $temp_tokens_file
+  ruby ${TEST_COMMON_DIR}/diff.rb text $exp_file $temp_tokens_file
   if [ $? -ne 0 ]; then
     # meld $exp_file $temp_tokens_file &
 
@@ -156,7 +156,7 @@ test_compile_nn() {
   run_parse $temp_tokens_file $temp_vgt_file
   run_codegen $temp_vgt_file $temp_vga_file
 
-  ruby test_common/diff.rb asm $exp_file $temp_vga_file > $diff_file
+  ruby ${TEST_COMMON_DIR}/diff.rb asm $exp_file $temp_vga_file > $diff_file
 
   local num_lines=$(wc -l ${diff_file} | cut -d " " -f 1)
   if [ $num_lines -ne 0 ]; then
