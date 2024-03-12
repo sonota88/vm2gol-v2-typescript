@@ -87,8 +87,7 @@ test_json_nn() {
     return
   fi
 
-  # ruby ${TEST_COMMON_DIR}/diff.rb json-fmt $exp_file $temp_json_file
-  ruby test/diff.rb json-fmt $exp_file $temp_json_file
+  ruby ${TEST_COMMON_DIR}/diff.rb json-fmt $exp_file $temp_json_file
   if [ $? -ne 0 ]; then
     # meld $exp_file $temp_json_file &
 
