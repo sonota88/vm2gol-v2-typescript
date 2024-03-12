@@ -38,7 +38,7 @@ function peek(offset = 0) {
 function restHead() {
   return tokens
     .slice(pos, pos + 8)
-    .map(t => `${t._type}<${t.value}>`);
+    .map(t => `${t.kind}<${t.value}>`);
 }
 
 function dumpState(msg = null) {
@@ -76,10 +76,10 @@ function isEnd(): boolean {
 function _parseArg() {
   const t = peek();
 
-  if (t._type === "ident") {
+  if (t.kind === "ident") {
     pos++;
     return t.value;
-  } else if (t._type === "int") {
+  } else if (t.kind === "int") {
     pos++;
     return t.getValueAsInt();
   } else {
@@ -191,7 +191,7 @@ function parseVar(): List {
 function parseExprFactor(): Expr {
   const t = peek();
 
-  switch (t._type) {
+  switch (t.kind) {
   case "int":
     pos++;
     return t.getValueAsInt();

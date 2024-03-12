@@ -92,15 +92,15 @@ export class List {
 
 // --------------------------------
 
-type TokenType = "kw" | "int" | "sym" | "ident" | "str";
+type TokenKind = "kw" | "int" | "sym" | "ident" | "str";
 export type TokenValue = string;
 
 export class Token {
-  _type: TokenType;
+  kind: TokenKind;
   value: TokenValue;
 
-  constructor(_type: TokenType, value: TokenValue) {
-    this._type = _type;
+  constructor(kind: TokenKind, value: TokenValue) {
+    this.kind = kind;
     this.value = value;
   }
 
@@ -110,13 +110,13 @@ export class Token {
 
   toLine(): string {
     const lineNo = 1; // TODO
-    return `[${lineNo}, "${this._type}", "${this.value}"]`;
+    return `[${lineNo}, "${this.kind}", "${this.value}"]`;
   }
 
   static fromLine(line: string): Token {
     const parts = MrclJson.parse(line);
-    const type: TokenType = <TokenType>parts.get(1);
-    const value: TokenValue = <TokenType>parts.get(2);
-    return new Token(type, value);
+    const kind: TokenKind = <TokenKind>parts.get(1);
+    const value: TokenValue = <TokenKind>parts.get(2);
+    return new Token(kind, value);
   }
 }
