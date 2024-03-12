@@ -1,6 +1,7 @@
 import { FileReader } from "./lib/file_reader.ts"
 
 import {
+  panic,
   puts_e,
   MrclJson
 } from "./lib/utils.ts"
@@ -58,7 +59,7 @@ function assertValue(pos: number, exp: TokenValue) {
 
   if (t.value !== exp) {
     const msg = `Assertion failed: expected (${ Deno.inspect(exp) }) actual (${ Deno.inspect(t) })`
-    throw new Error(msg);
+    throw panic(msg);
   }
 }
 
@@ -83,7 +84,7 @@ function _parseArg() {
     pos++;
     return t.getValueAsInt();
   } else {
-    throw new Error();
+    throw panic("unexpected token kind", t);
   }
 }
 
@@ -184,7 +185,7 @@ function parseVar(): List {
   } else if (t.value === "=") {
     return _parseVarInit();
   } else {
-    throw new Error();
+    throw panic("unexpected token", t);
   }
 }
 
@@ -207,7 +208,7 @@ function parseExprFactor(): Expr {
     return expr;
 
   default:
-    throw new Error();
+    throw panic("unexpected token kind", t);
   }
 }
 
@@ -428,7 +429,7 @@ function parseStmt(): List {
   case "_cmt": return parseVmComment();
   case "_debug": return parseDebug();
   default:
-    throw new Error();
+    throw panic("unsupported", t);
   }
 }
 
@@ -452,7 +453,7 @@ function parseTopStmt(): List {
   if (t.value === "func") {
     return parseFunc();
   } else {
-    throw new Error();
+    throw panic("unsupported", t);
   }
 }
 

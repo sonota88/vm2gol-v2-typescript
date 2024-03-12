@@ -1,4 +1,5 @@
 import { FileReader } from "./lib/file_reader.ts"
+import { panic } from "./lib/utils.ts"
 
 import {
   List,
@@ -61,7 +62,7 @@ function tokenize(src: string) {
 
     } else {
       const msg = "rest=\n>>" + rest.substring(0, 50) + "<<";
-      throw new Error("not yet impl: " + msg);
+      throw panic("unexpected pattern: " + msg);
     }
   }
 
