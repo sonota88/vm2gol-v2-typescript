@@ -276,7 +276,7 @@ function genWhile(
   stmt: List
 ) {
   const condExpr = stmt.getAsNodeList(1);
-  const body = stmt.getAsNodeList(2);
+  const stmts = stmt.getAsNodeList(2);
 
   globalLabelId++;
   const labelId = globalLabelId;
@@ -297,7 +297,7 @@ function genWhile(
   puts(`  jump_eq ${labelEnd}`);
 
   // true の場合
-  genStmts(fnArgNames, lvarNames, body);
+  genStmts(fnArgNames, lvarNames, stmts);
 
   // ループの先頭に戻る
   puts(`  jump ${labelBegin}`);
@@ -435,7 +435,7 @@ function genFunc_getFnArgNames(nodeElem: Node): string[] {
 function genFuncDef(funcDef: List) {
   const fnName = funcDef.getAsString(1);
   const fnArgNames = genFunc_getFnArgNames(funcDef.get(2));
-  const body = funcDef.getAsNodeList(3);
+  const stmts = funcDef.getAsNodeList(3);
 
   puts(``);
   puts(`label ${fnName}`);
@@ -446,7 +446,7 @@ function genFuncDef(funcDef: List) {
 
   const lvarNames: string[] = [];
 
-  body.forEach((stmt)=>{
+  stmts.forEach((stmt)=>{
     if (!(stmt instanceof List)) {
       throw invalidType(stmt);
     }
