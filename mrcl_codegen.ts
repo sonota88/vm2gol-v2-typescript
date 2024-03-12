@@ -406,7 +406,7 @@ function genVar(
   lvarNames: string[],
   stmtRest: List
 ) {
-  puts(`  sub_sp 1`);
+  puts(`  add_sp -1`);
 
   if (stmtRest.size() === 3) {
     const dest = stmtRest.getAsString(1);
