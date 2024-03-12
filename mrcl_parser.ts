@@ -350,6 +350,7 @@ function parseWhile(): List {
 }
 
 function _parseWhenClause(): List {
+  consume("when");
   consume("(");
   const expr = parseExpr();
   consume(")");
@@ -368,20 +369,11 @@ function _parseWhenClause(): List {
 function parseCase(): List {
   consume("case");
 
-  consume("{");
-
   const whenClauses: List[] = [];
 
-  while (true) {
-    const t = peek();
-    if (t.value === "}") {
-      break;
-    }
-
+  while (peek().value === "when") {
     whenClauses.push(_parseWhenClause());
   }
-
-  consume("}");
 
   const stmt = new List();
   stmt.push("case");
