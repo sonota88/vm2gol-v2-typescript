@@ -365,12 +365,12 @@ function genStmt(
 ) {
   const stmtHead = stmt.getAsString(0);
 
-  if (stmtHead === "call") {
+  if (stmtHead === "set") {
+    genSet(fnArgNames, lvarNames, stmt);
+  } else if (stmtHead === "call") {
     genCall(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "call_set") {
     genCallSet(fnArgNames, lvarNames, stmt);
-  } else if (stmtHead === "set") {
-    genSet(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "return") {
     genReturn(fnArgNames, lvarNames, stmt);
   } else if (stmtHead === "while") {
