@@ -16,8 +16,8 @@ export const puts_e = (...args: any[]) => {
 
 // --------------------------------
 
-export function notYetImpl(...args: any[]) {
-  const msg = "Not yet implemented" +
+export function panic(...args: any[]) {
+  const msg = "PANIC " +
     args
       .map(arg => ` (${ Deno.inspect(arg) })`)
       .join("");
@@ -63,7 +63,7 @@ const _parseJson = (json: string): [List, number] => {
       xs.push(m1);
       pos += m1.length + 2;
     } else {
-      throw notYetImpl(xs);
+      throw panic(xs);
     }
   }
   return [xs, pos];

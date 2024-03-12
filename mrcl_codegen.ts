@@ -2,7 +2,7 @@ import { FileReader } from "./lib/file_reader.ts"
 
 import {
   invalidType,
-  notYetImpl,
+  panic,
   MrclJson
 } from "./lib/utils.ts"
 
@@ -162,7 +162,7 @@ function _genExpr_binary(
   } else if (operator === "!=") {
     _genExpr_neq();
   } else {
-    throw notYetImpl(operator);
+    throw panic(operator);
   }
 }
 
@@ -182,13 +182,13 @@ function genExpr(
       const disp = toLvarDisp(lvarNames, expr);
       puts(`  cp [bp:${disp}] reg_a`);
     } else {
-      throw notYetImpl(expr);
+      throw panic(expr);
     }
 
   } else if (expr instanceof List) {
     _genExpr_binary(fnArgNames, lvarNames, expr);
   } else {
-    throw notYetImpl(expr);
+    throw panic(expr);
   }
 }
 
@@ -246,7 +246,7 @@ function _genSet(
     const disp = toLvarDisp(lvarNames, dest);
     puts(`  cp ${srcVal} [bp:${disp}]`);
   } else {
-    throw notYetImpl("dest", dest);
+    throw panic("dest", dest);
   }
 }
 
@@ -383,7 +383,7 @@ function genStmt(
   } else if (stmtHead === "_debug") {
     genDebug();
   } else {
-    throw notYetImpl("stmt", stmt);
+    throw panic("stmt", stmt);
   }
 }
 
@@ -486,7 +486,7 @@ function genTopStmts(
     if (stmtHead === "func") {
       genFuncDef(topStmt);
     } else {
-      throw notYetImpl("stmtHead", stmtHead);
+      throw panic("stmtHead", stmtHead);
     }
   });
 }
