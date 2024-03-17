@@ -111,7 +111,7 @@ test_lex_nn() {
 
   echo "case ${nn}"
 
-  local input_file="${TEST_COMMON_DIR}/lex/${nn}.vg.txt"
+  local input_file="${TEST_COMMON_DIR}/lex/${nn}.mrcl"
   local temp_tokens_file="${TEMP_DIR}/test.tokens.txt"
   local exp_file="${TEST_COMMON_DIR}/lex/exp_${nn}.txt"
 
@@ -145,7 +145,7 @@ test_compile_nn() {
 
   echo "case ${nn}"
 
-  local src_file="test_common/compile/${nn}.vg.txt"
+  local src_file="test_common/compile/${nn}.mrcl"
   local temp_tokens_file="${TEMP_DIR}/z_test.tokens.txt"
   local temp_vgt_file="${TEMP_DIR}/test.vgt.json"
   local temp_vga_file="${TEMP_DIR}/test.vga.txt"
