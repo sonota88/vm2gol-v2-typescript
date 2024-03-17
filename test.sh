@@ -6,7 +6,7 @@ readonly TEST_COMMON_DIR="test_common"
 readonly TEMP_DIR=z_tmp
 
 readonly MAX_ID_JSON=8
-readonly MAX_ID_LEX=3
+readonly MAX_ID_LEX=4
 readonly MAX_ID_COMPILE=27 # of 27
 
 ERRS=""
