@@ -268,6 +268,10 @@ function genReturn(
 ) {
   const retval = stmt.get(1);
   genExpr(fnArgNames, lvarNames, retval);
+
+  puts("");
+  asmEpilogue();
+  puts("  ret");
 }
 
 function genWhile(
