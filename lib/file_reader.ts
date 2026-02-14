@@ -104,7 +104,7 @@ export class FileReader {
 
   close() {
     if (this.file != null) {
-      Deno.close(this.file.rid);
+      this.file.close();
     }
   }
 }
