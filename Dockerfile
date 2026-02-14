@@ -24,6 +24,6 @@ USER ${USER}
 WORKDIR /home/${USER}/work
 
 RUN curl -fsSL https://deno.land/install.sh | sh -s v1.2.0
-ENV PATH /home/${USER}/.deno/bin:${PATH}
+ENV PATH=/home/${USER}/.deno/bin:${PATH}
 
 ENV IN_CONTAINER=1
