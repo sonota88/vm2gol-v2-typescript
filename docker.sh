@@ -2,7 +2,7 @@
 
 set -o nounset
 
-readonly IMAGE=mini-ruccola-typescript:4
+readonly IMAGE=mini-ruccola-typescript:5
 
 cmd_build() {
   docker build \
